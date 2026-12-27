@@ -1,7 +1,6 @@
 const fs = require("fs");
 const pkg = require("./package.json");
 const filename = "assets/js/main.min.js";
-const script = fs.readFileSync(filename);
 const padStart = str => ("0" + str).slice(-2);
 const dateObj = new Date();
 const date = `${dateObj.getFullYear()}-${padStart(
@@ -14,6 +13,18 @@ const banner = `/*!
  */
 `;
 
-if (script.slice(0, 3) != "/**") {
-  fs.writeFileSync(filename, banner + script);
+try {
+  const script = fs.readFileSync(filename);
+  const head = script.toString("utf8", 0, 512);
+  const hasBanner =
+    head.startsWith("/*!") ||
+    head.startsWith("/**") ||
+    head.includes("MS Jekyll Theme");
+
+  if (!hasBanner) {
+    fs.writeFileSync(filename, banner + script);
+  }
+} catch (error) {
+  console.error(`banner.js: failed to read or write ${filename}: ${error.message}`);
+  process.exitCode = 1;
 }
