@@ -4,40 +4,51 @@ layout: archive
 
 {{ content }}
 
-{% assign categories_max = 0 %}
-{% for category in site.categories %}
-  {% if category[1].size > categories_max %}
-    {% assign categories_max = category[1].size %}
+{% assign taxonomy_items = site.documents | concat: site.pages %}
+{% assign category_names = "" | split: "" %}
+{% for item in taxonomy_items %}
+  {% if item.categories %}
+    {% assign category_names = category_names | concat: item.categories %}
   {% endif %}
 {% endfor %}
+{% assign category_names = category_names | uniq | sort_natural %}
 
 <ul class="taxonomy__index">
-  {% for i in (1..categories_max) reversed %}
-    {% for category in site.categories %}
-      {% if category[1].size == i %}
-        <li>
-          <a href="#{{ category[0] | slugify }}">
-            <strong>{{ category[0] }}</strong> <span class="taxonomy__count">{{ i }}</span>
-          </a>
-        </li>
+  {% for category_name in category_names %}
+    {% assign category_count = 0 %}
+    {% for item in taxonomy_items %}
+      {% if item.hidden != true and item.categories contains category_name %}
+        {% assign category_count = category_count | plus: 1 %}
       {% endif %}
     {% endfor %}
+    {% assign category_anchor = category_name | slugify | downcase | append: "-" | append: forloop.index %}
+    <li>
+      <a href="#{{ category_anchor }}">
+        <strong>{{ category_name | escape }}</strong> <span class="taxonomy__count">{{ category_count }}</span>
+      </a>
+    </li>
   {% endfor %}
 </ul>
 
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-{% for i in (1..categories_max) reversed %}
-  {% for category in site.categories %}
-    {% if category[1].size == i %}
-      <section id="{{ category[0] | slugify | downcase }}" class="taxonomy__section">
-        <h2 class="archive__subtitle">{{ category[0] }}</h2>
-        <div class="entries-{{ entries_layout }}">
-          {% for post in category.last %}
-            {% include archive-single.html type=entries_layout %}
-          {% endfor %}
-        </div>
-        <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
-      </section>
-    {% endif %}
-  {% endfor %}
+{% for category_name in category_names %}
+  {% assign category_anchor = category_name | slugify | downcase | append: "-" | append: forloop.index %}
+  <section id="{{ category_anchor }}" class="taxonomy__section">
+    <h2 class="archive__subtitle">{{ category_name | escape }}</h2>
+    <ul class="taxonomy__posts" aria-label="Pages in category {{ category_name | escape }}">
+      {% for item in taxonomy_items %}
+        {% if item.hidden != true and item.categories contains category_name %}
+          <li class="taxonomy__post">
+            <h3 class="taxonomy__post-title">
+              <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+            </h3>
+            {% if item.date %}<time class="taxonomy__post-date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>{% endif %}
+            {% if item.excerpt %}
+              <p class="taxonomy__post-excerpt">{{ item.excerpt | markdownify | strip_html | normalize_whitespace | truncatewords: 32 }}</p>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
+  </section>
 {% endfor %}

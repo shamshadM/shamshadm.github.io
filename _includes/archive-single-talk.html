@@ -22,7 +22,7 @@
           {% else %}
             "{{ teaser | relative_path }}"
           {% endif %}
-          alt="talks">
+          alt="{{ title | strip_html | escape }}">
       </div>
     {% endif %}
     <h2 class="archive__item-title" itemprop="headline">

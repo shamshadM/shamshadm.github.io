@@ -4,39 +4,79 @@ layout: archive
 
 {{ content }}
 
-{% assign tags_max = 0 %}
-{% for tag in site.tags %}
-  {% if tag[1].size > tags_max %}
-    {% assign tags_max = tag[1].size %}
+{% assign taxonomy_items = site.documents | concat: site.pages %}
+{% assign tag_names = "" | split: "" %}
+{% for item in taxonomy_items %}
+  {% if item.tags %}
+    {% assign tag_names = tag_names | concat: item.tags %}
   {% endif %}
 {% endfor %}
+{% assign tag_names = tag_names | uniq | sort_natural %}
 
-<ul class="taxonomy__index">
-  {% for i in (1..tags_max) reversed %}
-    {% for tag in site.tags %}
-      {% if tag[1].size == i %}
-        <li>
-          <a href="#{{ tag[0] | slugify }}">
-            <strong>{{ tag[0] }}</strong> <span class="taxonomy__count">{{ i }}</span>
-          </a>
-        </li>
+<label for="tag-filter">Filter tags</label>
+<input type="search" id="tag-filter" class="search-input" aria-controls="tag-index" placeholder="Type to filter tags..." />
+<p id="tag-filter-empty" role="status" hidden>No tags match your filter.</p>
+
+<ul id="tag-index" class="taxonomy__index">
+  {% for tag_name in tag_names %}
+    {% assign tag_count = 0 %}
+    {% for item in taxonomy_items %}
+      {% if item.hidden != true and item.tags contains tag_name %}
+        {% assign tag_count = tag_count | plus: 1 %}
       {% endif %}
     {% endfor %}
+    {% assign tag_anchor = tag_name | slugify | downcase | append: "-" | append: forloop.index %}
+    <li>
+      <a href="#{{ tag_anchor }}">
+        <strong>{{ tag_name | escape }}</strong> <span class="taxonomy__count">{{ tag_count }}</span>
+      </a>
+    </li>
   {% endfor %}
 </ul>
 
-{% for i in (1..tags_max) reversed %}
-  {% for tag in site.tags %}
-    {% if tag[1].size == i %}
-      <section id="{{ tag[0] | slugify | downcase }}" class="taxonomy__section">
-        <h2 class="archive__subtitle">{{ tag[0] }}</h2>
-        <div class="entries-{{ page.entries_layout | default: 'list' }}">
-          {% for post in tag.last %}
-            {% include archive-single.html type=page.entries_layout %}
-          {% endfor %}
-        </div>
-        <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
-      </section>
-    {% endif %}
-  {% endfor %}
+{% for tag_name in tag_names %}
+  {% assign tag_anchor = tag_name | slugify | downcase | append: "-" | append: forloop.index %}
+  <section id="{{ tag_anchor }}" class="taxonomy__section">
+    <h2 class="archive__subtitle">{{ tag_name | escape }}</h2>
+    <ul class="taxonomy__posts" aria-label="Pages tagged {{ tag_name | escape }}">
+      {% for item in taxonomy_items %}
+        {% if item.hidden != true and item.tags contains tag_name %}
+          <li class="taxonomy__post">
+            <h3 class="taxonomy__post-title">
+              <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+            </h3>
+            {% if item.date %}<time class="taxonomy__post-date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>{% endif %}
+            {% if item.excerpt %}
+              <p class="taxonomy__post-excerpt">{{ item.excerpt | markdownify | strip_html | normalize_whitespace | truncatewords: 32 }}</p>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
+  </section>
 {% endfor %}
+
+<script>
+  (function () {
+    var filter = document.getElementById('tag-filter');
+    var emptyMessage = document.getElementById('tag-filter-empty');
+
+    filter.addEventListener('input', function () {
+      var query = filter.value.trim().toLowerCase();
+      var visibleCount = 0;
+
+      document.querySelectorAll('#tag-index li').forEach(function (item) {
+        var link = item.querySelector('a');
+        var section = document.getElementById(link.hash.slice(1));
+        var visible = item.textContent.toLowerCase().indexOf(query) !== -1;
+
+        item.hidden = !visible;
+        if (section) section.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      emptyMessage.hidden = visibleCount !== 0;
+    });
+  }());
+</script>

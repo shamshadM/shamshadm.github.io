@@ -25,6 +25,9 @@ body {
   color: var(--global-text-color);
   font-family: $global-font-family;
   line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
   &.overflow--hidden {
     /* when primary navigation is visible, the content in the background won't scroll */
@@ -139,13 +142,23 @@ blockquote {
 /* links */
 
 a {
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.18em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+
   &:focus {
     // Was: @extend %tab-focus — cross-module placeholder extend not supported in Dart Sass @use.
     @include tab-focus;
   }
 
+  &:focus-visible {
+    border-radius: 0.2rem;
+    outline: 2px solid var(--global-link-color);
+    outline-offset: 3px;
+  }
+
   &:visited {
-    color: (--global-link-color-visited);
+    color: var(--global-link-color-visited);
   }
 
   &:hover {
@@ -159,6 +172,16 @@ a {
 button:focus {
   // Was: @extend %tab-focus — cross-module placeholder extend not supported in Dart Sass @use.
   @include tab-focus;
+}
+
+button,
+input,
+select,
+textarea {
+  &:focus-visible {
+    outline: 2px solid var(--global-link-color);
+    outline-offset: 2px;
+  }
 }
 
 /* code */

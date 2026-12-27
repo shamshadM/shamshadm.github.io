@@ -20,8 +20,10 @@
             </li>
           {%- endfor -%}
           <li id="theme-toggle" class="masthead__menu-item">
-             <a role="button" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
-           </li> 
+            <button type="button" aria-label="Toggle color theme" aria-pressed="false">
+              <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+            </button>
+          </li>
         </ul>
         {% if site.search == true %}
         <button class="search__toggle" type="button" aria-expanded="false" aria-controls="cse-search-form">

@@ -177,7 +177,10 @@ a2ps -Phockney textfile is the command to print a postscript file to the printer
 
 Using pipes, print all lines of **list1** and **list2** containing the letter 'p', sort the result, and print to the printer hockney.
 
-[Answer available here](pipeanswer.html)
+<details>
+<summary>Show answer</summary>
+<pre><code>cat list1 list2 | grep 'p' | sort | a2ps -Phockney</code></pre>
+</details>
 
 <b>Summary </b>
 

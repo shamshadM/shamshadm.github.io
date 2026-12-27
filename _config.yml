@@ -231,6 +231,12 @@ defaults:
     values:
       layout: single
       author_profile: true
+  - scope:
+      path: "docs"
+      type: pages
+    values:
+      classes:
+        - docs-page
   # _publications
   - scope:
       path: ""
@@ -271,11 +277,8 @@ sass:
   sass_dir: _sass
   style: compressed
   # Dart Sass (sass-embedded / jekyll-sass-converter >= 3.0) options:
-  # quiet_deps suppresses @import deprecation warnings from vendor files
-  # (Font Awesome etc.) that have not yet migrated to @use/@forward.
   quiet_deps: true
   silence_deprecations:
-    - import           # vendor files still use legacy @import — suppress until they upgrade
     - global-builtin   # suppress global color/math function warnings in vendor code
 
 
@@ -322,6 +325,7 @@ plugins:
   - jekyll-gist
   - jekyll-feed
   - jekyll-include-cache
+  - jemoji
 
 
 # mimic GitHub Pages with --safe

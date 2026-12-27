@@ -3,7 +3,7 @@ title: "Linux Installation Guide: Windows Subsystem for Linux (WSL)"
 permalink: /docs/linux-Installation-Guide_WSL/
 sidebar: 
    nav: Linux_tutorial
-excerpt: "A comprehensive step-by-step guide for installing Linux distributions on a Windows Subsystem for Linux (WSL)"
+excerpt: "A step-by-step guide to installing and configuring Linux distributions in WSL."
 date: 2026-05-09
 categories: [linux, installation, wsl, tutorial]
 tags: [ubuntu, debian, fedora, arch, wsl]
@@ -13,7 +13,7 @@ toc_sticky: true
 author_profile: false
 ---
 
-## Window Subsystem for Linux (WSL) Installation
+## Windows Subsystem for Linux (WSL) Installation
 
 ### 1. WSL Prerequisites
 

@@ -24,11 +24,11 @@
       <a href="{{ img.url | relative_url }}"
         {% if img.title %}title="{{ img.title }}"{% endif %}>
         <img loading="lazy" src="{{ img.image_path | relative_url }}"
-          alt="{% if img.alt %}{{ img.alt }}{% endif %}">
+          alt="{{ img.alt | default: img.title | escape }}">
       </a>
     {% else %}
       <img loading="lazy" src="{{ img.image_path | relative_url }}"
-              alt="{% if img.alt %}{{ img.alt }}{% endif %}">
+              alt="{{ img.alt | default: img.title | escape }}">
     {% endif %}
   {% endfor %}
   {% if include.caption %}

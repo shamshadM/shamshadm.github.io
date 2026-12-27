@@ -6,14 +6,12 @@
 // Module imports — provides all $variables, mixins, and functions.
 @use "../index" as *;
 
-/* Wrapper makes the whole table scroll on small screens without
-   forcing display:block on the table itself (which breaks MathJax in cells) */
+/* Keep native table layout so header and body cells fill the available width. */
 .page__content table,
 .archive table,
 article table {
-  display: block;           /* keeps overflow-x: auto working */
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 100%;
 }
 
 table {
@@ -66,5 +64,48 @@ td, th {
   mjx-container[display="false"] {
     display: inline;
     overflow-x: visible;
+  }
+}
+
+table {
+  overflow: hidden;
+  border: 1px solid var(--global-border-color);
+  border-radius: 0.75rem;
+}
+
+th,
+td { padding: 0.75rem 0.9rem; }
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  margin-block-end: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--global-border-color);
+  border-radius: 0.75rem;
+
+  > table {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .page__content .table-scroll > table,
+  .docs-page .page__content .table-scroll > table,
+  .archive .table-scroll > table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    table-layout: auto;
+  }
+
+  .page__content .table-scroll--wide > table,
+  .docs-page .page__content .table-scroll--wide > table,
+  .archive .table-scroll--wide > table {
+    min-width: 40rem;
   }
 }

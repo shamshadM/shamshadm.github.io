@@ -9,12 +9,30 @@
 
 {% if site.category_archive.path %}
   {% assign categories_sorted = page.categories | sort_natural %}
+  {% assign taxonomy_items = site.documents | concat: site.pages %}
+  {% assign category_names = "" | split: "" %}
+  {% for item in taxonomy_items %}
+    {% if item.categories %}
+      {% assign category_names = category_names | concat: item.categories %}
+    {% endif %}
+  {% endfor %}
+  {% assign category_names = category_names | uniq | sort_natural %}
 
   <p class="page__taxonomy">
     <strong><i class="fas fa-fw fa-folder-open" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].categories_label | default: "Categories:" }} </strong>
     <span itemprop="keywords">
     {% for category_word in categories_sorted %}
-      <a href="{{ category_word | slugify | prepend: path_type | prepend: site.category_archive.path | relative_url }}" class="page__taxonomy-item p-category" rel="tag">{{ category_word }}</a>{% unless forloop.last %}<span class="sep">, </span>{% endunless %}
+      {% if site.category_archive.type == "liquid" %}
+        {% assign category_index = 0 %}
+        {% for archive_category in category_names %}
+          {% if archive_category == category_word %}
+            {% assign category_index = forloop.index %}
+          {% endif %}
+        {% endfor %}
+        <a href="{{ site.category_archive.path | relative_url }}#{{ category_word | slugify | downcase }}-{{ category_index }}" class="page__taxonomy-item p-category" rel="tag">{{ category_word | escape }}</a>
+      {% else %}
+        <a href="{{ category_word | slugify | prepend: path_type | prepend: site.category_archive.path | relative_url }}" class="page__taxonomy-item p-category" rel="tag">{{ category_word | escape }}</a>
+      {% endif %}{% unless forloop.last %}<span class="sep">, </span>{% endunless %}
     {% endfor %}
     </span>
   </p>

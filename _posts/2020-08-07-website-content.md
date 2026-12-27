@@ -21,7 +21,7 @@ tags:
 
 ## Content
 
-Editing the welcome page for your site (`_pages/about.md`) is relatively straightforward. Things get a little trickier if you want to build an entirely new page to your website. You'll notice that I have a [software](/software) page on my site that isn't part of the [academicpages](https://academicpages.github.io/) template. I'll use that page as a running example to walk you through adding a new page to your site.
+Editing the welcome page for your site (`_pages/about.md`) is relatively straightforward. Things get a little trickier if you want to build an entirely new page to your website. A software page is one example of a page that isn't part of the [academicpages](https://academicpages.github.io/) template. I'll use that kind of page as a running example to walk you through adding a new page to your site.
 
 ## First steps
 
@@ -55,7 +55,7 @@ These tools should be sufficient to let you build an awesome new page for your w
 
 ## You can't get there from here
 
-If you want to just add a link to your new page from an existing page, like the homepage, that's easy and can be accomplished by adding a link to the Markdown source in `_pages/about.md`. That's how I added my [teaching materials](/teaching-materials) page; it's just a link on my [teaching](/teaching) page. But what about if you want your new page to be easily accessed from the fancy navigation bar at the top of the site?
+If you want to just add a link to your new page from an existing page, like the homepage, that's easy and can be accomplished by adding a link to the Markdown source in `_pages/about.md`. That's how I added my [teaching materials](/teaching/) page; it's just a link on my [teaching](/teaching/) page. But what about if you want your new page to be easily accessed from the fancy navigation bar at the top of the site?
 
 To do that, we'll need to edit the files Jekyll uses to control navigation on the site. Open up `_data/navigation.yml` and get ready to add our new page to the to menu. This is what it looks like in the template:
 

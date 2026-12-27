@@ -11,19 +11,51 @@
    $(document).ready(function () {
     // FitVids init
     $("#main").fitVids();
+
+    // Give wide content tables a horizontal scroll area on narrow screens.
+    var responsiveTableWrappers = [];
+    document.querySelectorAll("#main table").forEach(function (table) {
+      if (table.closest(".table-scroll, .docs-table-scroll")) return;
+
+      var wrapper = document.createElement("div");
+      wrapper.className = "table-scroll";
+      wrapper.setAttribute("role", "region");
+      var caption = table.querySelector("caption");
+      wrapper.setAttribute("aria-label", caption ? caption.textContent.trim() : "Scrollable data table");
+
+      var headerRow = table.querySelector("thead tr") || table.querySelector("tr");
+      if (headerRow && headerRow.children.length > 4) wrapper.classList.add("table-scroll--wide");
+
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+
+      responsiveTableWrappers.push(wrapper);
+    });
+    var updateTableScrollAccess = function () {
+      responsiveTableWrappers.forEach(function (wrapper) {
+        if (wrapper.scrollWidth > wrapper.clientWidth + 1) {
+          wrapper.setAttribute("tabindex", "0");
+        } else {
+          wrapper.removeAttribute("tabindex");
+        }
+      });
+    };
+    window.requestAnimationFrame(updateTableScrollAccess);
+    window.addEventListener("resize", updateTableScrollAccess, { passive: true });
   
     // Follow menu drop down
     $(".author__urls-wrapper button").on("click", function (e) {
       e.stopPropagation();
-      $(".author__urls").toggleClass("is--visible");
-      $(".author__urls-wrapper").find("button").toggleClass("open");
+      var $button = $(this);
+      var isVisible = $button.siblings(".author__urls").toggleClass("is--visible").hasClass("is--visible");
+      $button.toggleClass("open", isVisible).attr("aria-expanded", isVisible);
     });
 
     // Close Follow dropdown when tapping/clicking outside (mobile fix)
     $(document).on("click touchstart", function (e) {
       if (!$(e.target).closest(".author__urls-wrapper").length) {
         $(".author__urls").removeClass("is--visible");
-        $(".author__urls-wrapper button").removeClass("open");
+        $(".author__urls-wrapper button").removeClass("open").attr("aria-expanded", "false");
       }
     });
 
@@ -32,32 +64,89 @@
       e.stopPropagation();
     });
   
-    // Close search screen with Esc key
-    $(document).keyup(function (e) {
-      if (e.keyCode === 27) {
-        if ($(".initial-content").hasClass("is--hidden")) {
-          $(".search-content").toggleClass("is--visible");
-          $(".initial-content").toggleClass("is--hidden");
-        }
-      }
-    });
-  
     // Search toggle
-    $(".search__toggle").on("click", function () {
-      $(".search-content").toggleClass("is--visible");
-      $(".initial-content").toggleClass("is--hidden");
+    var searchToggle = $(".search__toggle");
+    var searchContent = $(".search-content");
+    var initialContent = $(".initial-content");
+
+    var openSearch = function () {
+      searchContent.addClass("is--visible");
+      initialContent.addClass("is--hidden");
+      searchToggle.attr("aria-expanded", "true");
       // set focus on input
       setTimeout(function () {
-        $(".search-content input").focus();
+        if (searchContent.hasClass("is--visible")) {
+          searchContent.find("input").focus();
+        }
       }, 400);
+    };
+
+    var closeSearch = function () {
+      searchContent.removeClass("is--visible");
+      initialContent.removeClass("is--hidden");
+      searchToggle.attr("aria-expanded", "false");
+    };
+
+    // Close search screen with Esc key
+    $(document).keyup(function (e) {
+      if (e.keyCode === 27 && searchContent.hasClass("is--visible")) {
+        closeSearch();
+      }
+    });
+
+    // Search toggle
+    searchToggle.on("click", function () {
+      if (searchContent.hasClass("is--visible")) {
+        closeSearch();
+      } else {
+        openSearch();
+      }
     });
   
     // Smooth scrolling
     var scroll = new SmoothScroll('a[href*="#"]', {
-      offset: 20,
+      // Keep in-page links clear of the sticky site header on every page.
+      header: ".masthead",
+      offset: 16,
       speed: 400,
       speedAsDuration: true,
       durationMax: 500,
+    });
+
+    // Resolve a TOC link's fragment to its heading element.
+    var resolveHeadingForHash = function (link) {
+      if (!link || !link.hash || link.hash.length < 2) return null;
+      var fragment = link.hash.slice(1);
+      try {
+        return document.getElementById(decodeURIComponent(fragment));
+      } catch (error) {
+        return document.getElementById(fragment);
+      }
+    };
+
+    // Resolve TOC fragments directly so every heading is positioned below the sticky masthead.
+    document.querySelectorAll("nav.toc .toc__menu").forEach(function (tocMenu) {
+      tocMenu.addEventListener("click", function (event) {
+        var link = event.target.closest('a[href^="#"]');
+        if (!link || !tocMenu.contains(link)) return;
+
+        var heading = resolveHeadingForHash(link);
+        if (!heading) return;
+
+        event.preventDefault();
+        if (window.location.hash !== link.hash) {
+          window.history.pushState(null, "", link.hash);
+        }
+
+        if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+
+        var masthead = document.querySelector(".masthead");
+        var mastheadHeight = masthead ? masthead.getBoundingClientRect().height : 0;
+        var top = window.pageYOffset + heading.getBoundingClientRect().top - mastheadHeight - 16;
+        var behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        window.scrollTo({ top: Math.max(0, top), behavior: behavior });
+      });
     });
   
     // Gumshoe scroll spy init
@@ -72,7 +161,8 @@
         nestedClass: "active", // applied to the parent items
   
         // Offset & reflow
-        offset: 20, // how far from the top of the page to activate a content area
+        // Activate a section as its heading enters the upper third of the viewport.
+        offset: function () { return Math.round(window.innerHeight * 0.35); },
         reflow: true, // if true, listen for reflows
   
         // Event support
@@ -80,27 +170,55 @@
       });
     }
   
-    // Auto scroll sticky ToC with content
-    const scrollTocToContent = function (event) {
-      var target = event.target;
-      var scrollOptions = { behavior: "auto", block: "nearest", inline: "start" };
-  
-      var tocElement = document.querySelector("aside.sidebar__right.sticky");
-      if (!tocElement) return;
-      if (window.getComputedStyle(tocElement).position !== "sticky") return;
-  
-      if (target.parentElement.classList.contains("toc__menu") && target == target.parentElement.firstElementChild) {
-        // Scroll to top instead
-        document.querySelector("nav.toc header").scrollIntoView(scrollOptions);
-      } else {
-        target.scrollIntoView(scrollOptions);
-      }
-    };
-  
-    // Has issues on Firefox, whitelist Chrome for now
-    if (!!window.chrome) {
-      document.addEventListener("gumshoeActivate", scrollTocToContent);
-    }
+    // Keep the active item visible inside every scrollable sticky table of contents.
+    document.querySelectorAll("aside.sidebar__right.sticky nav.toc").forEach(function (tocNav) {
+      var tocMenu = tocNav.querySelector(".toc__menu");
+      if (!tocMenu) return;
+
+      var tocSections = Array.prototype.map.call(tocNav.querySelectorAll('.toc__menu a[href^="#"]'), function (link) {
+        return { link: link, heading: resolveHeadingForHash(link) };
+      }).filter(function (section) { return section.heading; });
+
+      var scrollActiveTocItem = function () {
+        if (tocMenu.scrollHeight <= tocMenu.clientHeight) return;
+
+        var activeItem = null;
+        var activationLine = Math.round(window.innerHeight * 0.35);
+        tocSections.forEach(function (section) {
+          if (section.heading.getBoundingClientRect().top <= activationLine) {
+            activeItem = section.link.closest("li");
+          }
+        });
+        if (!activeItem) return;
+
+        var menuBounds = tocMenu.getBoundingClientRect();
+        var itemBounds = activeItem.getBoundingClientRect();
+        var padding = 8;
+        var movement = 0;
+
+        if (itemBounds.top < menuBounds.top + padding) {
+          movement = itemBounds.top - menuBounds.top - padding;
+        } else if (itemBounds.bottom > menuBounds.bottom - padding) {
+          movement = itemBounds.bottom - menuBounds.bottom + padding;
+        }
+
+        if (movement) tocMenu.scrollTop += movement;
+      };
+
+      var tocObserver = new MutationObserver(scrollActiveTocItem);
+      tocObserver.observe(tocMenu, { attributes: true, attributeFilter: ["class"], subtree: true });
+      window.addEventListener("resize", scrollActiveTocItem, { passive: true });
+      var tocScrollFrame = false;
+      window.addEventListener("scroll", function () {
+        if (tocScrollFrame) return;
+        tocScrollFrame = true;
+        window.requestAnimationFrame(function () {
+          tocScrollFrame = false;
+          scrollActiveTocItem();
+        });
+      }, { passive: true });
+      scrollActiveTocItem();
+    });
   
     // add lightbox class to all image links
     $(
@@ -171,11 +289,13 @@
     // Add copy button for <pre> blocks
     var copyText = function (text) {
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(
+        return navigator.clipboard.writeText(text).then(
           () => true,
-          () => console.error("Failed to copy text to clipboard: " + text)
+          () => {
+            console.error("Failed to copy text to clipboard");
+            return false;
+          }
         );
-        return true;
       } else {
         var isRTL = document.documentElement.getAttribute("dir") === "rtl";
   
@@ -198,7 +318,7 @@
           success = false;
         }
         textarea.parentNode.removeChild(textarea);
-        return success;
+        return Promise.resolve(success);
       }
     };
   
@@ -221,21 +341,22 @@
       if (realCodeBlock) {
         codeBlock = realCodeBlock;
       }
-      var result = copyText(codeBlock.innerText);
-      // Restore the focus to the button
-      thisButton.focus();
-      if (result) {
-        if (thisButton.interval !== null) {
-          clearInterval(thisButton.interval);
+      return copyText(codeBlock.innerText).then(function (result) {
+        // Restore the focus to the button
+        thisButton.focus();
+        if (result) {
+          if (thisButton.copiedTimer !== null && thisButton.copiedTimer !== undefined) {
+            clearTimeout(thisButton.copiedTimer);
+          }
+          thisButton.classList.add('copied');
+          thisButton.copiedTimer = setTimeout(function () {
+            thisButton.classList.remove('copied');
+            clearTimeout(thisButton.copiedTimer);
+            thisButton.copiedTimer = null;
+          }, 1500);
         }
-        thisButton.classList.add('copied');
-        thisButton.interval = setTimeout(function () {
-          thisButton.classList.remove('copied');
-          clearInterval(thisButton.interval);
-          thisButton.interval = null;
-        }, 1500);
-      }
-      return result;
+        return result;
+      });
     };
   
     if (window.enable_copy_code_button) {
@@ -264,23 +385,17 @@
     const icon = document.getElementById('theme-icon');
     if (!toggleBtn || !icon) return;
 
-    const toggleControl = toggleBtn.querySelector('a') || toggleBtn;
+    const toggleControl = toggleBtn.querySelector('button') || toggleBtn;
 
     const updateThemeIcon = function (theme) {
-      if (theme === 'dark') {
+      const isDark = theme === 'dark';
+      if (isDark) {
         icon.classList.replace('fa-moon', 'fa-sun');
       } else {
         icon.classList.replace('fa-sun', 'fa-moon');
       }
-    };
-
-    const releaseThemeIconCursor = function () {
-      toggleControl.style.cursor = '';
-      icon.style.cursor = '';
-
-      if (document.activeElement === toggleControl) {
-        toggleControl.blur();
-      }
+      toggleControl.setAttribute('aria-pressed', String(isDark));
+      toggleControl.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     };
     updateThemeIcon(document.documentElement.getAttribute('data-theme'));
 
@@ -293,12 +408,5 @@
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
       updateThemeIcon(newTheme);
-      releaseThemeIconCursor();
     });
-
-    toggleControl.addEventListener('pointerup', releaseThemeIconCursor);
-    toggleControl.addEventListener('pointercancel', releaseThemeIconCursor);
-    toggleControl.addEventListener('mouseleave', releaseThemeIconCursor);
-    icon.addEventListener('mouseup', releaseThemeIconCursor);
-    icon.addEventListener('touchend', releaseThemeIconCursor);
   });

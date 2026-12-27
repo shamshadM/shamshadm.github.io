@@ -47,11 +47,16 @@ v = "[ΑΕΗΙΟΥΩ]";
 v2 = "[ΑΕΗΙΟΩ]"
 
 function stemWord(w) {
+  // Keep all intermediate state local so repeated calls don't leak between tokens.
   var stem;
   var suffix;
   var firstch;
   var origword = w;
-  test1 = new Boolean(true);
+  var test1 = true;
+  var re, re2, re3, re4, reg1, fp;
+  var exept1, exept2, exept3, exept4, exept5, exept6, exept7, exept8, exept9, exept10;
+  var exept11, exept12, exept13, exept14, exept15, exept16, exept17, exept18, exept19, exept20;
+  var exept21, exept22, exept23, exept24;
 
   if(w.length < 4) {
     return w;
@@ -448,9 +453,12 @@ function stemWord(w) {
 };
 
 var greekStemmer = function (token) {
-  return token.update(function (word) {
-    return stemWord(word);
-  })
+  if (token && typeof token.update === "function") {
+    return token.update(function (word) {
+      return stemWord(word);
+    });
+  }
+  return stemWord(String(token));
 }
 
 var idx = lunr(function () {
@@ -465,6 +473,7 @@ var idx = lunr(function () {
   this.pipeline.remove(lunr.stemmer)
 
   for (var item in store) {
+    if (!Object.prototype.hasOwnProperty.call(store, item)) continue;
     this.add({
       title: store[item].title,
       excerpt: store[item].excerpt,
@@ -474,6 +483,34 @@ var idx = lunr(function () {
     })
   }
 });
+
+var escapeSearchHTML = function (value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+};
+
+var renderSearchItem = function (entry) {
+  var title = escapeSearchHTML(entry.title);
+  var url = escapeSearchHTML(entry.url);
+  var excerpt = escapeSearchHTML((entry.excerpt || '').split(' ').slice(0, 20).join(' '));
+  var teaser = entry.teaser
+    ? '<div class="archive__item-teaser"><img src="' + escapeSearchHTML(entry.teaser) + '" alt=""></div>'
+    : '';
+
+  return '<div class="list__item">' +
+    '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">' +
+      '<h2 class="archive__item-title" itemprop="headline">' +
+        '<a href="' + url + '" rel="permalink">' + title + '</a>' +
+      '</h2>' +
+      teaser +
+      '<p class="archive__item-excerpt" itemprop="description">' + excerpt + '...</p>' +
+    '</article>' +
+  '</div>';
+};
 
 $(document).ready(function() {
   $('input#search').on('keyup', function () {
@@ -493,34 +530,8 @@ $(document).ready(function() {
       });
     resultdiv.empty();
     resultdiv.prepend('<p class="results__found">'+result.length+' {{ site.data.ui-text[site.locale].results_found | default: "Result(s) found" }}</p>');
-    for (var item in result) {
-      var ref = result[item].ref;
-      if(store[ref].teaser){
-        var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<div class="archive__item-teaser">'+
-                '<img src="'+store[ref].teaser+'" alt="">'+
-              '</div>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      else{
-    	  var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      resultdiv.append(searchitem);
-    }
+    result.forEach(function (entry) {
+      resultdiv.append(renderSearchItem(store[entry.ref] || {}));
+    });
   });
 });

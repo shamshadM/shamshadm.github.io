@@ -1,7 +1,7 @@
 ---
 title: "لَقَدْ خَلَقْنَا الْإِنسَانَ فِي كَبَدٍ"
 permalink: /about/
-excerpt: "Plant Breeder & Geneticist | Punjab Agricultural University | University of Cambridge Alumnus"
+excerpt: "Plant Breeder & Geneticist · Punjab Agricultural University · University of Cambridge alumnus"
 author_profile: true
 classes: wide
 header:
@@ -15,7 +15,13 @@ Hi! I am **Mohammad Shamshad** plant breeder and geneticist with a strong founda
 I was born and raised in a farming family in Jamalpura Village, Malerkotla, (Punjab, India) where my early exposure to crop cultivation and seeding production shaped my interest in plant sciences. This practical background, combined with formal education, has guided my academic and professional journey in agricultural research.
 {: .text-justify}
 
-<img id="about-me" src="/images/Shamshad_Rattan.webp" loading="lazy" alt="Mohammad Shamshad">
+<figure class="about-portrait">
+  <img id="about-me" src="/images/Shamshad_Rattan.webp" loading="lazy" decoding="async" alt="Mohammad Shamshad at the South Laboratory">
+  <figcaption>
+    <span class="about-portrait__name">Dr. Mohammad Shamshad</span>
+    <span class="about-portrait__role">Plant Breeder &amp; Geneticist</span>
+  </figcaption>
+</figure>
 
 I began my education in Urdu-medium institutions before transitioning to Punjabi and later pursuing in english medium pursuing science in higher secondary school. Agricultural Formal education from the following institutions.
 {: .text-justify}

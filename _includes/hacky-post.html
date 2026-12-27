@@ -10,7 +10,7 @@
               <!-- Author -->
               {% assign author = site.data.authors[post.author] %}
               <div class="teaser-container">
-                <img class="author-logo" src="/images/{{ author.avatar }}" style="border: 2px solid {{ post.bcolor }};" alt="Author avatar">
+                <img class="author-logo" src="/images/{{ author.avatar }}" style="border: 2px solid {{ post.bcolor }};" alt="{{ author.name | default: 'Author' | escape }}">
                 {% if post.date %}
                 <p class="page__date"><strong><i class="fa fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
                 {% endif %}

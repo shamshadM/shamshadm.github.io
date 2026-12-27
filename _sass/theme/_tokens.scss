@@ -13,45 +13,50 @@
 @use "sass:color";
 
 // ── Primary palette (light theme defaults) ───────────────────────────────────
-$primary-color:              #ff0078 !default;
-$dark-primary-color:         color.mix(#000, $primary-color, 40%) !default;
-$darker-primary-color:       color.mix(#000, $primary-color, 60%) !default;
-$light-primary-color:        color.mix(#fff, $primary-color, 50%) !default;
-$active-color:               color.mix(#fff, $primary-color, 80%) !default;
-$lighter-primary-color:      color.mix(#fff, $primary-color, 90%) !default;
+$primary-color:              #16324f !default;
+$dark-primary-color:         color.mix(#000, $primary-color, 25%) !default;
+$darker-primary-color:       color.mix(#000, $primary-color, 45%) !default;
+$light-primary-color:        #476780 !default;
+$active-color:               #DCE8F1 !default;
+$lighter-primary-color:      #EDF3F8 !default;
+
+// ── Accent palette ───────────────────────────────────────────
+$accent-color:               #168C86 !default;
+$accent-dark:                #116C68 !default;
+$accent-light:               #DDF3EF !default;
 
 // ── Backgrounds ───────────────────────────────────────────────────────────────
 $background-color:           #f8fafc !default;
-$background-light:           #fbfcfd !default;
+$background-light:           #f1f5f9 !default;
 $background-lighter:         #ffffff !default;
 
 // ── Text ─────────────────────────────────────────────────────────────────────
-$text:                       #0F172A !default;
+$text:                       #0f172a !default;
 $text-muted:                 #475569 !default;
 
 // ── Links ────────────────────────────────────────────────────────────────────
-$link:                       #5927e5 !default;
-$link-dark:                  #0066ff !default;
-$link-light:                 #10B981 !default;
+$link:                       #087e8b !default;
+$link-dark:                  #126782 !default;
+$link-light:                 #168c86 !default;
 
 // ── Borders & surfaces ────────────────────────────────────────────────────────
 $footer:                     #f1f5f9 !default;
 $border-color:               #e2e8f0 !default;
-$border-dark:                #808080 !default;
-$selection-bg:               #008b74 !default;
-$selection-text:             #0F172A !default;
-$tbl-header:                 #fbfcfd !default;
+$border-dark:                #94a3b8 !default;
+$selection-bg:               #ddf3ef !default;
+$selection-text:             #16324f !default;
+$tbl-header:                 #f1f5f9 !default;
 
 // ── Semantic colors ───────────────────────────────────────────────────────────
-$danger-color:               #ff0000 !default;
-$info-color:                 #0000ff !default;
-$notice-color:               #000000 !default;
-$success-color:              #008000 !default;
-$warning-color:              #ff8800 !default;
+$danger-color:               #dc2626 !default;
+$info-color:                 #2563eb!default;
+$notice-color:               #475569 !default;
+$success-color:              #15803d !default;
+$warning-color:              #b45309 !default;
 
 // ── Layout tokens (same in both themes) ──────────────────────────────────────
-$border-radius:              4px !default;
-$box-shadow:                 0 1px 1px rgba(0, 0, 0, 0.125) !default;
+$border-radius:              6px !default;
+$box-shadow:                 0 2px 8px rgba(15, 23, 42, 0.0) !default;
 $global-transition:          all 0.2s ease-in-out !default;
 $masthead-height:            70px !default;
 $navicon-width:              28px !default;

@@ -3,7 +3,7 @@ title: "Linux Installation Guide: Fresh PC / Laptop"
 permalink: /docs/linux-Installation-Guide_fresh/
 sidebar: 
     nav: Linux_tutorial
-excerpt: "A comprehensive step-by-step guide for installing Linux distributions on a fresh PC / Laptop"
+excerpt: "A step-by-step guide to installing Linux on a new PC or laptop."
 categories: [linux, installation, wsl, tutorial]
 tags: [ubuntu, debian, fedora, arch, dual-boot, virtualbox, fresh-install]
 toc: true
@@ -14,7 +14,7 @@ author_profile: false
 
 # 🐧 Linux Installation Guide
 
-> A complete, step-by-step reference for installing Linux on a **fresh PC / Laptop**.
+> A complete, step-by-step reference for installing Linux on a **new PC or laptop**.
 
 ---
 
@@ -35,7 +35,7 @@ Before installing, pick the right distribution for your needs:
 
 ---
 
-## Fresh PC / Laptop Installation
+## Fresh PC or Laptop Installation
 
 ### 1. Prerequisites & Hardware Check
 
@@ -73,7 +73,7 @@ msinfo32
 
 ### 2. Download the ISO
 
-Download official ISO images only from **official sources**:
+Download ISO images only from **official sources**:
 
 ```bash
 # Ubuntu 24.04 LTS

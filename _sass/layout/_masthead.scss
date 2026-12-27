@@ -93,3 +93,29 @@
     font-weight: 700;
   }
 }
+
+/* Shared masthead spacing and sticky positioning. */
+.masthead {
+  position: sticky;
+  inset-block-start: 0;
+  background-color: var(--global-bg-color);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--global-border-color) 75%, transparent);
+}
+
+.masthead__inner-wrap {
+  align-items: center;
+  padding-block: 0.75rem;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.site-title { letter-spacing: -0.025em; }
+
+@media (max-width: 640px) {
+  .masthead__inner-wrap { padding-inline: 1rem; }
+}
+
+@media (max-width: 420px) {
+  .masthead__inner-wrap { padding-inline: 0.65rem; }
+}

@@ -85,10 +85,10 @@ $ cd download
 ```
 Now use the **wget** command to download the file. The **wget** command downloads a file from a remote location (like the internet).
 ```scss
-$ wget http://shamshad.in/files/unix/units-1.87.tar.gz
+$ wget https://ftp.gnu.org/gnu/units/units-1.87.tar.gz
 ```
 
-[Download the software here](/files/unix/units-1.87.tar.gz) and save it to your new download directory.
+[Download the software from the GNU FTP archive](https://ftp.gnu.org/gnu/units/units-1.87.tar.gz) and save it to your new download directory.
 
 ## Extracting the source code  
 

@@ -2,90 +2,83 @@
 title: "Introduction to Unix"
 permalink: /docs/Linux_tutorial/
 author_profile: false
+classes: docs-page
 sidebar:
-   nav: Linux_tutorial
-excerpt: "How to quickly install and setup ubuntu linux"
+  nav: Linux_tutorial
+excerpt: "A concise introduction to Unix systems, shells, terminals, and secure login practices."
 toc: true
 toc_sticky: true
 ---
 
-Unix is an operating system in the computer language program. The duty of an operating system is to orchestrate the various parts of computer-- the processor, graphic processor unit, the on-board memory, the disk drives ssd, hdd, keyboard, mouse video monitors, etc to preform useful tasks. The operating system is the master controller of the computer, the glue that holds together all the component of system, including the administrators, programmers, applications and users. When you use the computer to do something for you, like start the applications, copy file, or display the content of a directory, it is the operating system that must perform those tasks for you.
-More than anything else, the operating system gives the computer its recognized characteristics. Distinguish between two computers would be difficult, they were running the same operating system. Conversely, two identical computers, running different operating system, would appears completely different to the user.
-Unix was created in the late 1960s, in the efforts of a multiuser, multitasking system for use by programmers. The philosophy behind the design of Unix was to provide simple, yet powerful utilities that could be together in a flexible manner to perform a wide variety of tasks.
+Unix is a family of operating systems built for reliable, multiuser computing. Linux and macOS are Unix-like systems: they share many tools and ideas with Unix, even though their technical histories differ.
 
-The Unix operating system comprise three parts:
-1. The kernel, 
-2. The standard utility programs, 
-3. The system configuration files.
+This guide introduces the parts of a Unix-like system, how people interact with it, and the basics of starting and ending a login session.
 
-## The kernel
-The kernel is the core of the Unix operating system. Basically, the kernel is a large program that is loaded into memory when the machine is turned on, and it controls the allocation of hardware resources from that point forward. The kernel knows what hardware resources are available (like the processor(s), the on-board memory, the disk drives, network interfaces, etc.), and it has the necessary programs to talk to all the devices connected to it.
+## Unix at a glance
 
-## The standard utility programs
-These programs include simple utilities like cp, which copies files, and complex utilities, like the shell that allows you to issue commands to the operating system.
+A Unix-like system brings together three pieces:
 
-## The system configuration files
-The system configuration files are read by the kernel, and some of the standard utilities. The Unix kernel and the utilities are flexible programs, and certain aspects of their behavior can be controlled by changing the standard configuration files. One example of a system configuration file is the filesystem table "fstab" , which tells the kernel where to find all the files on the disk drives. Another example is the system log configuration file "syslog.conf", which tells the kernel how to record the various kinds of events and errors it may encounter.
+- **Kernel:** manages hardware and provides core services to programs.
+- **Shell and utilities:** let users run commands and combine tools to do work.
+- **Configuration:** stores settings used by the system and its services.
 
-# Section 2: Accessing a Unix System
-There are many ways that you can access a Unix system. If you want the fullest possible access to the computer's commands and utilities, you must initiate a login session. The main mode of initiating a login session to a Unix machine is through a terminal, which usually includes a keyboard, and a video monitor.
+These pieces work together. When you run a command, the shell interprets it, a utility performs the requested task, and the kernel provides access to resources such as files, memory, and devices.
 
-When a terminal establishes a connection to the Unix system, the Unix kernel runs a process called a tty to accept input from the terminal, and send output to the terminal. When the tty process is created, it must be told the capabilities of the terminal, so it can correctly read from, and write to, the terminal. If the tty process receives incorrect information about the terminal type, unexpected results can occur.
+## How a Unix system works
 
-## Console
-Every Unix system has a main console that is connected directly to the machine. The console is a special type of terminal that is recognized when the system is started. Some Unix system operations must be performed at the console. Typically, the console is only accessible by the system operators, and administrators.
+### The kernel
 
-## Dumb terminals
-Some terminals are referred to as "dumb" terminals because they have only the minimum amount of power required to send characters as input to the Unix system, and receive characters as output from the Unix system.
+The kernel is the core of the operating system. It schedules processes, manages memory, and coordinates access to storage and devices. Applications request these services through system calls rather than controlling hardware directly.
 
-Personal computers are often used to emulate dumb terminals, so that they can be connected to a Unix system.
+### The shell and utilities
 
-Dumb terminals can be connected directly to a Unix machine, or may be connected remotely, through a modem, a terminal server, or other network connection.
+A **shell** is a command interpreter. It reads commands, starts programs, and connects their input and output. Common shells include Bash and Zsh.
 
-## Smart terminals
-Smart terminals, like the X terminal, can interact with the Unix system at a higher level. Smart terminals have enough on-board memory and processing power to support graphical interfaces. The interaction between a smart terminal and a Unix system can go beyond simple characters to include icons, windows, menus, and mouse actions.
+Utilities are programs that do focused jobs. For example, `cp` copies files, `ls` lists directory contents, and `grep` searches text. Shell features such as pipes let you combine utilities into a larger workflow.
 
-## Network-based access modes
-Unix computers were designed early in their history to be network-aware. The fact that Unix computers were prevalent in academic and research environments led to their broad use in the implementation of the Department of Defense's Advanced Research Projects Administration (DARPA) computer network. The DARPA network laid the foundations for the Internet.
+### Configuration
 
-### FTP
-The FTP (File Transfer Protocol) provides a simple means of transferring files to and from a Unix computer. FTP access to a Unix machine may be authenticated by means of a username and password pair, or may be anonymous. An FTP session provides the user with a limited set of commands with which to manipulate and transfer files.
-### Telnet
-Telnet is a means by which one can initiate a Unix shell login across the Internet. The normal login procedure takes place when the telnet session is initiated.
-### HTTP
-The HTTP protocol has become important in recent years, because it is the primary way in which the documents that constitute the World Wide Web are served. HTTP servers are most often publicly accessible. In some cases, access to documents provided by HTTP servers will require some form of authentication.
-### HTTPS
-A variation of HTTP that is likely to become increasingly important in the future. The "S" stands for "secure." When communications are initiated via the HTTPS protocol, the sender and recipient use an encryption scheme for the information to be exchanged. When the sending computer transmits the message, the information is encrypted so that outside parties cannot examine it. Once the message is received by the destination machine, decryption restores the original information.
+Configuration files are read by the services and utilities they control. For example, `/etc/fstab` describes filesystems to mount, while logging services use their own settings to decide how events are recorded. File locations and formats vary across Unix and Linux systems.
 
+## Working at a terminal
 
-# Section 3: Logging In and Logging Out
-To ensure security and organization on a system with many users, Unix machines employ a system of user accounts. The user accounting features of Unix provide a basis for analysis and control of system resources, preventing any user from taking up more than his or her share, and preventing unauthorized people from accessing the system. Every user of a Unix system must get permission by some access control mechanism.
+A **terminal** provides a text interface to a shell. It can be a terminal app on your computer or a session connected to another machine. A **console** is the system's local or administrative terminal, depending on the platform.
 
-## Logging in
-Logging in to a Unix system requires two pieces of information: A username, and a password. When you sit down for a Unix session, you are given a login prompt that looks like this:
-   login:
-Type your username at the login prompt, and press the return key. The system will then ask you for your password. When you type your password, the screen will not display what you type.
-## Your username
-Your username is assigned by the person who creates your account. At ISU, the standard username is the first four letters of your last name concatenated with the first four letters of your first name.
-Your username must be unique on the system where your account exists since it is the means by which you are identified on the system.
+Older systems used dedicated “dumb” terminals and graphical smart terminals. Today, terminal emulators provide these interfaces in software, often in a desktop environment or over a network.
 
-## Your password
-When your account is created, a password is assigned. The first thing you should do is change your password, using the passwd utility. To change your password, type the command
-      passwd
-after you have logged in. The system will ask for your old password, to prevent someone else from sneaking up, and changing your password. Then it will ask for your new password. You will be asked to confirm your new password, to make sure that you didn't mistype. It is very important that you choose a good password, so that someone else cannot guess it. Here are some rules for selecting a good password:
-- Do not use any part of your name, your spouse's name, your child's name, your pet's name, or anybody's name. Do not use any backward spellings of any name, either.
-- Do not use an easily-guessable number, like your phone number, your social security number, your address, license plate number, etc.
-- Do not use any word that can be found in an English or foreign-language dictionary.
-- Do not use all the same letter, or a simple sequence of keys on the keyboard, like qwerty.
-- Do use a mix of upper-case and lower-case letters, numbers, and control characters.
-- Do use at least six characters.
-- If you have accounts on multiple machines, use a different password on each machine. Do not choose a password that is so difficult to remember that you must write it down.
+### Network access
 
-## Logging Out
-When you're ready to quit, type the command
-   exit
-Before you leave your terminal, make sure that you see the login prompt, indicating that you have successfully logged out. If you have left any unresolved processes, the Unix system will require you to resolve them before it will let you log out. Some shells will recognize other commands to log you out, like "logout" or even "bye".
-It is always a good idea to clear the display before you log out, so that the next user doesn't get a yours user of information about you, your work, or your user account. You can type the command
+Remote access and file transfer use different protocols. Prefer encrypted protocols when connecting across a network:
 
-   clear
-right before you log out, or you can press the return key until all the information is scrolled off the screen.
+<div class="docs-table-scroll" role="region" aria-label="Network protocol comparison" tabindex="0">
+<table>
+  <thead>
+    <tr><th scope="col">Task</th><th scope="col">Use</th><th scope="col">Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Remote shell</td><td>SSH</td><td>Encrypts the session between your device and the server.</td></tr>
+    <tr><td>File transfer</td><td>SFTP or SCP</td><td>Transfers files over SSH.</td></tr>
+    <tr><td>Web access</td><td>HTTPS</td><td>Protects HTTP traffic with TLS encryption.</td></tr>
+  </tbody>
+</table>
+</div>
+
+FTP and Telnet are legacy protocols. Standard FTP and Telnet do not encrypt credentials or session data, so avoid them on untrusted networks. HTTPS protects data in transit, but it does not guarantee that a site or its content is trustworthy.
+
+## Accounts and sessions
+
+Multiuser systems use accounts to identify users and control access to resources. Your system administrator or institution assigns your account name and determines which services you can use.
+
+### Logging in
+
+At a text login prompt, enter your account name and then your password. Password characters usually do not appear as you type; this is expected. Graphical desktops and remote SSH clients provide their own login prompts.
+
+### Account security
+
+Follow your institution's current authentication policy. Use a long, unique password or passphrase for each account, store it in an approved password manager, and enable multifactor authentication when available. Do not reuse or share passwords. Requirements vary by system; older advice such as a six-character minimum is not a safe general standard.
+
+If your system permits password changes from the shell, the `passwd` utility can update your password. Your administrator may instead require a web portal or another identity service.
+
+### Logging out
+
+When finished with a shell session, run `exit` or use the terminal's logout control. On a shared computer, also lock or sign out of the desktop session. Closing a terminal window may not stop every remote process, so check the instructions for the system you use.

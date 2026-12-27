@@ -3,7 +3,7 @@ layout: single
 title: "Resume"
 permalink: /resume/
 author_profile: true
-classes: wide
+classes: wide resume-page
 header:
   overlay_image: /header/resume.jpeg
   og_image: /images/favicon/shamshad.webp
@@ -11,16 +11,12 @@ header:
 
 {% include base_path %}
 
-***
+<h2> Career Objective </h2>
 
-<h1> Career Objective </h1>
-
-------
 To contribute to improving the quality and sustainability (both environmental and economic) of life on Earth by developing plants that fit better into the natural world and produce more with less by means of plant breeding and agronomic methodologies.
 
-------
 
-<h1> Professional experience </h1>
+<h2> Professional experience </h2>
 <div class="exp-wrap">
 
   <div class="exp-item">
@@ -110,11 +106,9 @@ To contribute to improving the quality and sustainability (both environmental an
 
 </div>
 
-------
 
-<h1>Qualifications/Certificates </h1>
+<h2>Qualifications/Certificates </h2>
 
-------
 **Ph.D., Plant Breeding and Genetics, Specialization in Wheat Breeding and Genetics** <br/>
 [Punjab Agricultural University](https://www.pau.edu/) - Ludhiana, India, September 2019 <br/>
 * Advisor: [Dr. Achla Sharma](https://www.pau.edu/coa/index.php?_act=manageDepartments&DO=viewFacultyData&intFacultyID=310&intDepTitleID=21&intLinkID=9&strDepTitle=Faculty) <br/>
@@ -130,15 +124,12 @@ To contribute to improving the quality and sustainability (both environmental an
 
 **NET-Qualified, 2014**
 	
- ------ 
  
-<h1> Publications</h1>
+<h2> Publications</h2>
 
-------
 
-<h2>Peer-Reviewed Articles</h2>
+<h3>Peer-Reviewed Articles</h3>
 
-------
 
   <ul>{% for post in site.publications reversed %}
 	{% if post.pubtype == 'journal' %} 
@@ -147,11 +138,9 @@ To contribute to improving the quality and sustainability (both environmental an
     {% endfor %}
 </ul>
  
-------
 
-<h2>Book chapters</h2>
+<h3>Book chapters</h3>
 
-------
 
 <ul>{% for post in site.publications reversed %}
 	{% if post.pubtype == 'book' %} 
@@ -159,32 +148,26 @@ To contribute to improving the quality and sustainability (both environmental an
   {% endif %}
   {% endfor %}</ul>
 
-------
 
-<h1>Talks</h1>
+<h2>Talks</h2>
 
-------
 
   <ul>{% for post in site.talks reversed %}
     {% include archive-single-talk-cv.html %}
   {% endfor %}</ul>
   
-------  
 
-<h1>Fellowships and Awards</h1>
+<h2>Fellowships and Awards</h2>
 
------- 
 
 * Travel Grant Award Indo UK project for the Nitrogen improvement (INEW). [Link](https://www.cerealsdb.uk.net/cerealgenomics/INEW/)
 * Junior Research Fellowship Indo UK project for the Nitrogen improvement (INEW). [Link](https://www.cerealsdb.uk.net/cerealgenomics/INEW/)
 * University Merit Certificate (M.Sc. Plant breeding & Genetics) (2014). [Link](https://www.pau.edu)
 * Qualified ASRB National Eligibility Test 2014, 2015 and 2016 for Assistant Professorship. [Link](https://www.asrb.org.in/)
 
-------
 
-<h1>Professional Training</h1>
+<h2>Professional Training</h2>
 
-------
 * Work shop on Cereal data base, CerealsDB and use of snps array, database and emble plants. Life Sciences, School of Bioscience, University of Bristol. September 18-19, 2018. [Link](https://www.cerealsdb.uk.net/cerealgenomics/CerealsDB/workshop-2018.php)
 * Work shop Precision nitrogen nutrition in wheat: integrating genetics and precision agronomy for improving nitrogen use efficiency, March 1-5, 2018  Borlaug Institute for South Asia (CIMMYT), Ludhiana, India
 * workshop on Wheat genomic data analysis for improvement in nitrogen use efficiency. February 27 to March 2, 2019, ICAR- National Bureau of plant genic resources (NBPGR), New Delhi, India
@@ -192,11 +175,9 @@ To contribute to improving the quality and sustainability (both environmental an
 * Fundamental writing skills workshop researchers. ICRISAT, Hyderabad. January 2020.
 * Write Wining Grant Proposals, University of TIGR<sup>2</sup>ESS, ICRISAT, Hyderabad, January 18, 2020.
 
-------
 
-<h1>Posters</h1>
+<h2>Posters</h2>
 
-------
 * **Shamshad, M.**, Dhillon, S.K., Tyagi, V., and Singh, S.: *Studies on sunflower (_Helianthus annuus_ L.) germplasm evaluation for drought tolerance*. Indraprastha International Conference on Biotechnology, Guru Gobind Singh Indraprastha University, New Delhi, India October 22-25, 2013. P97BDE17
 
 * **Shamshad, M.**, Tyagi, V., and Dhillon, S.K.: *Estimation of drought susceptibility index in sunflower (_Helianthus annuus_ L.) germplasm*. National Seminar on Plant Biotechnology: Challenges and Opportunities in 21<sup>st</sup> Century, Jamia Hamdard, New Delhi, India March 03-04, 2014. P28
@@ -213,12 +194,10 @@ To contribute to improving the quality and sustainability (both environmental an
 
 * Kaur, S., Sharma, A., Ankita, Srivastava, P., **Shamshad, M.**, Sarlach, R. S., Sharma, H., and Singh, S.: *Yield component and their association for enhancing grain yield in Iranian wheat landraces under saline field conditions*. International Conference Genomics and Breeding for Crop Improvement, CCS University, Meerut, UP, India December 04-06, 2019. P154
 
-------
 
-<h1>Skills</h1>
+<h2>Skills</h2>
 
-------
-Quantitative Skills
+### Quantitative Skills
 - GBS data analysis and SNP calling
 - Big data handling and analysis
 - Cloud computing
@@ -227,10 +206,10 @@ Quantitative Skills
 - Operating Systems: LINUX, OS X, Windows
 - Content-description Languages: XHTML, CSS, LATEX, Markdown
 
-* Wet Lab Skills
-	*  DNA extractions, PCR, real-time PCR, electrophoresis, SSR marker and KASP marker genotyping
+### Wet Lab Skills
 
-------
+- DNA extraction, PCR, real-time PCR, electrophoresis, SSR marker and KASP marker genotyping
+
 <!-- _layouts/default.html or any .html page -->
 
 <div id="pdf-shield">
@@ -256,4 +235,3 @@ Quantitative Skills
 <!-- PDF.js (no built-in UI) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="/assets/js/restrict.js" data-pdf="/files/pdf/cv.pdf"></script>
-------

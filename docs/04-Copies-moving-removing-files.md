@@ -42,7 +42,7 @@ $ cp /vol/examples/tutorial/science.txt .
 
 The above command means copy the file **science.txt** to the current directory, keeping the name the same.
 
-> Note: The directory **/vol/examples/tutorial/** is an area to which everyone in the department has read and copy access. If you are from outside the University, you can grab a copy of the file [here](science.txt). Use 'File/Save As..' from the menu bar to save it into your **unixstuff** directory.
+> Note: The directory **/vol/examples/tutorial/** is an area to which everyone in the department has read and copy access. If you are outside the University, you can [download a sample `science.txt` file](/files/unix/science.txt) and save it into your **unixstuff** directory.
 
 <b> :loudspeaker: Exercise</b> 
 

@@ -12,9 +12,8 @@
   {% assign title = post.title %}
 {% endif %}
 
-<div class="{{ include.type | default: "list" }}__item">
+<li class="{{ include.type | default: 'list' }}__item">
   <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
-    <li>
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
         <img loading="lazy" src=
@@ -23,7 +22,7 @@
           {% else %}
             "{{ teaser | relative_path }}"
           {% endif %}
-          alt="">
+          alt="{{ title | strip_html | escape }}">
       </div>
     {% endif %}
     <h3 class="archive__item-title" itemprop="headline">
@@ -35,7 +34,6 @@
     </h3>
     {% if post.date %}<p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {{ post.date | date: '%B %d, %Y' }}</p>{% endif %}
     {% if post.venue%}<p class="archive__item-excerpt" itemprop="description">{{post.type}} at {{ post.venue }},  {{post.location}}</p>{% endif %}
-    </li>
   </article>
-</div>
+</li>
 

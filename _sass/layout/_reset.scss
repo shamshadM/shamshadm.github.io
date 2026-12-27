@@ -12,19 +12,9 @@ html {
   /* apply a natural box layout model to all elements */
   box-sizing: border-box;
   background-color: var(--global-bg-color);
-  font-size: $doc-font-size;
-
-  @include breakpoint($medium) {
-    font-size: $doc-font-size-medium;
-  }
-
-  @include breakpoint($large) {
-    font-size: $doc-font-size-large;
-  }
-
-  @include breakpoint($x-large) {
-    font-size: $doc-font-size-x-large;
-  }
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(#{$nav-height} + 1rem);
+  font-size: clamp($doc-font-size, calc(15px + 0.15625vw), $doc-font-size-medium);
   & {
     -webkit-text-size-adjust: 100%;
     -ms-text-size-adjust: 100%;
@@ -40,6 +30,8 @@ body { margin: 0; }
   color: #fff;
   background: #000;
 }
+
+[data-theme="dark"] { color-scheme: dark; }
 
 ::selection {
   color: #fff;
@@ -125,7 +117,12 @@ img {
   vertical-align: middle;
   border: 0;
   -ms-interpolation-mode: bicubic;
+  max-inline-size: 100%;
 }
+
+video,
+iframe,
+svg { max-inline-size: 100%; }
 
 /* Prevent max-width from affecting Google Maps */
 

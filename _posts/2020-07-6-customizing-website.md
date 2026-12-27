@@ -30,7 +30,7 @@ One thing I don't like about the template's settings out of the box is the font 
 
 My first order of business in customizing my site was thus to increase the font size used in code blocks. I know that code highlighting functions are often referred to as syntax highlighters. Using this knowledge, I searched for "syntax" using the Find in Files dialog as seen below:
 
-![](/images/posts/customizing-website/findin-syntax.png){:width="50%" .align-center}
+![Editor search results locating the syntax highlighting stylesheet](/images/posts/customizing-website/findin-syntax.png){:width="50%" .align-center}
 
 The most relevant hit is a file called `_sass/syntax.scss`. The `_sass` directory is where you'll find lots of options to change the appearance of your site since it contains the [CSS](https://en.wikipedia.org/wiki/Cascading_Style_Sheets) code that determines much of how your site looks. If you scroll through `_sass/syntax.scss`, this chunk of code controls how text is rendered in code boxes:
 
@@ -88,9 +88,9 @@ Save all these changes, restart your local webserver with `bundle exec jekyll se
 
 # Fixing fancy icons
 
-While you're messing around in `_sass/syntax.scss`, there's another easy fix that I highly recommend doing. The version of the template at the time I'm writing this has a small error in this file that prevents code boxes from rendering properly. You may be wondering why code boxes have a small square in the top right corner of them; I know I was. Take a look below for an example of this from my [software](/software) page:
+While you're messing around in `_sass/syntax.scss`, there's another easy fix that I highly recommend doing. The version of the template at the time I'm writing this has a small error in this file that prevents code boxes from rendering properly. You may be wondering why code boxes have a small square in the top right corner of them; I know I was. Take a look below for an example:
 
-![](/images/posts/customizing-website/box.png)
+![Code block with the unwanted square icon in its upper-right corner](/images/posts/customizing-website/box.png)
 
 It turns out there's supposed to be a little 'code' icon there, like this <i class="fa fa-code" aria-hidden="true"></i>. I did some digging on Stack Overflow, and found [this answer](https://stackoverflow.com/a/20782415/), which told me that there's an error with how `_sass/syntax.scss` references the [Font Awesome](https://fontawesome.com/) library the icon comes from.
 
@@ -112,7 +112,7 @@ It turns out there's supposed to be a little 'code' icon there, like this <i cla
 
 The `font-family` line should be `font-family: "Font Awesome 5 Free" !important;`. Once you've made this change, the icon should show up.
 
-![](/images/posts/customizing-website/icon.png)
+![Code block with the corrected Font Awesome icon](/images/posts/customizing-website/icon.png)
 
 I've submitted a [pull request](https://github.com/academicpages/academicpages.github.io/pull/389) fixing the issue, so if you're reading this in the future hopefully it's been fixed in the template and you have no idea what I'm talking about.
 
@@ -139,7 +139,7 @@ You'll notice that `$info-color` is defined with an alphanumeric string and not 
 
 # Pushing buttons
 
-The pages where I present my research highlight one of the other big changes I've made to my site. The buttons I use to link to papers and replication archives (see [here](/research/measurement/#article) for an example) are not part of the template. I'd originally just used text links here, and thought using some buttons instead might liven up the page a bit. Unfortunately, the default buttons defined in the Academicpages template don't fit super well given the other changes I've made.
+The pages where I present my research highlight one of the other big changes I've made to my site. The buttons I use to link to papers and replication archives (see the [research page](/research/) for an example) are not part of the template. I'd originally just used text links here, and thought using some buttons instead might liven up the page a bit. Unfortunately, the default buttons defined in the Academicpages template don't fit super well given the other changes I've made.
 
 The default button looks like [this ](#Buttons){: .btn}, which is fine, but doesn't fit with a more colorful custom theme. My new themed button looks like [this](#Buttons){: .btn--research}, which fits a little better and has less space around it.[^1]
 
@@ -187,6 +187,6 @@ To add a button to a page, you simply tack on `{: .btn--research}` after a link,
 
 This is just a brief overview of the ways you can tweak your website from the base provided by the template. Let Google and Stack Overflow be your guides. There will be some trial and error, but the beauty of git is that even if you break something it's easy to roll back to changes to when everything was working.
 
-![](/images/posts/customizing-website/so.jpeg){:width="50%" .align-center}
+![Stack Overflow search results for customizing the website](/images/posts/customizing-website/so.jpeg){:width="50%" .align-center}
 
 [^1]: You'll notice that this button is *very* similar to the ones that the [Hugo Academic theme](https://academic-demo.netlify.app/#publications) uses. Just because I don't like the theme as a whole doesn't mean there aren't really elegant parts of it.

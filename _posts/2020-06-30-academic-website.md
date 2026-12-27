@@ -62,19 +62,19 @@ The first thing you need to do is create a GitHub account if you don't already h
 
 Once you've logged into GitHub, the next step is to head over to the [repository](https://github.com/academicpages/academicpages.github.io) for the template we'll be using. We need to copy the template so we can get our own version that we can mess around with. In GitHub parlance we need to *fork* the template repository to get our own copy. Find the Fork button at the top right of the template repository (highlighted in green below), and click it.[^1]
 
-![](/images/posts/creating-website/fork.png)
+![GitHub repository page with the Fork button highlighted](/images/posts/creating-website/fork.png)
 
 After a brief wait (and an amusing GIF), you'll land at your forked copy of the repo. If you look closely, you'll notice that the name in the top left has changed. Where it originally said "academicpages/academicpages.github.io" it should now read "\<yourusername\>/academicpages.github.io". As you can see below, for me this is now "jayrobwilliams/academicpages.github.io". We need to change this! Not just so people know that this is your website, but to get it online. Click the Settings button with the <i class="fa fa-fw fa-cog" aria-hidden="true"></i> icon (highlighted in green below).
 
-![](/images/posts/creating-website/settings.png)
+![GitHub repository page with the Settings button highlighted](/images/posts/creating-website/settings.png)
 
 This will, unsurprisingly, take you to the Settings page. The very first option (highlighted in green below) is the repository name, and that's all we need to worry about now. It should look like this, with \<yourusername\> in place of jayrobwilliams before the .github.io. Now, we need to change the repository name to \<yourusername\>.github.io. It's important that the first part of the repo name *exactly* match your GitHub username, or you'll run into trouble later when putting your website online.
 
-![](/images/posts/creating-website/rename.png)
+![GitHub settings page showing the repository name field](/images/posts/creating-website/rename.png)
 
 In my case, I renamed the repo to "jayrobwilliams.github.io" because my GitHub username is jayrobwilliams.
 
-![](/images/posts/creating-website/renamed.png)
+![GitHub repository after it has been renamed](/images/posts/creating-website/renamed.png)
 
 We've told GitHub that this repository is for our website, so now it's time to start working on that website. To do that, we need to get the files for our website into our computer.
 
@@ -96,7 +96,7 @@ Now that you've got Git, you can download the files that will make up your websi
 
 Find the green Clone or Download button on the right side of your repository's page (highlighted in green below). When you click it, a dialog will pop up that contains the URL you will use to clone your repository to your computer. Click the clipboard icon to the right, and the URL will be copied to your clipboard.
 
-![](/images/posts/creating-website/clone.png)
+![GitHub dialog showing the repository clone URL](/images/posts/creating-website/clone.png)
 
 Once you've done that, open a terminal and navigate to where you want your website's folder to live. I keep mine at the top level of my Dropbox, so I would type
 
@@ -243,7 +243,7 @@ This is a special version of your site that's only accessible from your computer
 
 Once you've made a couple changes to see how it works, you might want to turn off the webserver and make lots of changes, then check out your handiwork. Or maybe you're just done working on your website for now. Either way, it's time to shut down the webserver. To do so, you can just close the terminal window, but you'll get a warning like this.
 
-![](/images/posts/creating-website/terminate.png)
+![Terminal warning shown when closing the local Jekyll server](/images/posts/creating-website/terminate.png)
 
 To save yourself some time and do this faster, simply press <kbd>Ctrl</kbd>+<kbd>c</kbd>.[^2]
 
@@ -395,11 +395,11 @@ git push -u origin master
 
 The next step is to go to GitHub and check our your changed file. Head back to your repository (https://github.com/\<yourusername\>/\<yourusername\>.github.io, as a reminder) and click the commits button at the bottom left (highlighted in green below).
 
-![](/images/posts/creating-website/commits.png)
+![GitHub repository page with the commits link highlighted](/images/posts/creating-website/commits.png)
 
 On the commits page, you should see the commit you just made
 
-![](/images/posts/creating-website/commit.png)
+![GitHub commits page showing the latest website change](/images/posts/creating-website/commit.png)
 
 If you do, then you're all set.
 
@@ -411,11 +411,11 @@ All that's left to do now is take our website live. If using git on the command 
 
 You want to go back to the settings page for your repo (the button with the <i class="fa fa-fw fa-cog" aria-hidden="true"></i> at the top right of the page) since that's where we'll turn this collection of files into a website. Scroll down until you get to the GitHub Pages section Click the dropdown currently labeled "None" under the "Source" subheading, and choose "master branch" from the popup (highlighted in green below).[^6]
 
-![](/images/posts/creating-website/pages.png)
+![GitHub Pages settings with the publishing source selector highlighted](/images/posts/creating-website/pages.png)
 
 Once you do this, the page should reload. Scroll back down to the "GitHub Pages" heading, and there should be a message at the top that "Your site is ready to be published at https://\<yourusername\>.github.io/". You can see what this looks like for me below
 
-![](/images/posts/creating-website/publish.png)
+![GitHub Pages settings confirming the site is ready to publish](/images/posts/creating-website/publish.png)
 
 Now, here's where things may get a little tricky. Go to https://\<yourusername\>.github.io/ and see if there's a website there. If there is, skip down to the last section below. If not, go back to the settings page for your repo and see if there's still a "ready to be published" message. If there is, you may have to push an additional change to the repo to trigger building your site. Editing `_pages/about.md` to personalize the welcome message and short biography is a good candidate here. Once you've personalized your site's landing page, record the changes and push them to the repo
 
@@ -427,7 +427,7 @@ git push
 
 Then head back to the repo's settings page and see if the "ready to be published" message has changed to "<i class="fa fa-fw fa-check" aria-hidden="true"></i> Your site is published at https://\<yourusername\>.github.io/". You can see what this looks like for my website below
 
-![](/images/posts/creating-website/published.png)
+![GitHub Pages settings confirming the site has been published](/images/posts/creating-website/published.png)
 
 You'll notice that the URL for my site is https:/shamshad.in. I'll cover how to get a custom domain name for your site in a future post.
 

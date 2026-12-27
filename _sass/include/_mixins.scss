@@ -27,7 +27,6 @@
 
 /* ==========================================================================
    em() — unit conversion helper
-   Dart Sass: slash-division is deprecated; use math.div() instead.
    ========================================================================== */
 
 @function em($target, $context: $doc-font-size) {
@@ -74,7 +73,6 @@
 
 /* ==========================================================================
    YIQ Color Contrast  (https://github.com/easy-designs/yiq-color-contrast)
-   Dart Sass: color.red/green/blue deprecated → use color.channel() instead.
    ========================================================================== */
 
 @function yiq-is-light(
@@ -139,7 +137,7 @@
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px var(--global-bg-color), 0 0 0 5px $primary-color;
+    box-shadow: 0 0 0 3px var(--global-bg-color), 0 0 0 5px var(--global-link-color);
   }
 
   &:active {

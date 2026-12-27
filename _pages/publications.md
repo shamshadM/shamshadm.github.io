@@ -10,18 +10,15 @@ header:
 page_excerpts: true
 ---
 
-<hr>
-<i class="ai ai-ideas-repec ai-2x"> Pre-prints
-<hr>
-Comming soon
-
-
-<hr>
+<section class="publication-preprints" aria-labelledby="preprints-heading">
+<h2 id="preprints-heading"><i class="ai ai-ideas-repec" aria-hidden="true"></i> Preprints</h2>
+<p>Preprints will be listed here when available.</p>
+</section>
 
 {% if site.author.googlescholar %}
-<a href="{{site.author.googlescholar}}"><i class="ai ai-google-scholar ai-2x" ></i></a>
+<p class="publication-scholar"><a href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> View my Google Scholar profile</a></p>
 {% endif %}
-I have collaborated to manuscripts published in high quality peer-reviewed scientific journals.
+<p>I have contributed to manuscripts published in peer-reviewed scientific journals.</p>
 
 
 {% include base_path %}

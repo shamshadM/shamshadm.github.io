@@ -3,8 +3,8 @@
 //
 // Pulls in the official Magnific Popup CSS (src/css/main.scss + _settings.scss
 // from https://github.com/dimsemenov/Magnific-Popup), adapted only to use
-// Dart Sass's @use module system instead of legacy @import — same approach as
-// vendor/fonts/_index.scss. Styles the .mfp-* markup that jquery.magnific-popup.js
+// Dart Sass's @use module system instead of legacy @import. Styles the .mfp-*
+// markup that jquery.magnific-popup.js
 // (assets/js/plugins/jquery.magnific-popup.js) generates at runtime for the
 // image lightbox (see assets/js/_main.js's `.image-popup` init).
 //
