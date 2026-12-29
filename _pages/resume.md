@@ -11,12 +11,27 @@ header:
 
 {% include base_path %}
 
-<h2> Career Objective </h2>
+<nav class="resume-section-nav" aria-label="Resume sections">
+  <p>Jump to</p>
+  <ul>
+    <li><a href="#career-objective">Career objective</a></li>
+    <li><a href="#professional-experience">Professional experience</a></li>
+    <li><a href="#qualifications">Qualifications</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#talks">Talks</a></li>
+    <li><a href="#awards">Fellowships and awards</a></li>
+    <li><a href="#training">Professional training</a></li>
+    <li><a href="#posters">Posters</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<h2 id="career-objective">Career Objective</h2>
 
 To contribute to improving the quality and sustainability (both environmental and economic) of life on Earth by developing plants that fit better into the natural world and produce more with less by means of plant breeding and agronomic methodologies.
 
 
-<h2> Professional experience </h2>
+<h2 id="professional-experience">Professional experience</h2>
 <div class="exp-wrap">
 
   <div class="exp-item">
@@ -107,7 +122,7 @@ To contribute to improving the quality and sustainability (both environmental an
 </div>
 
 
-<h2>Qualifications/Certificates </h2>
+<h2 id="qualifications">Qualifications/Certificates</h2>
 
 **Ph.D., Plant Breeding and Genetics, Specialization in Wheat Breeding and Genetics** <br/>
 [Punjab Agricultural University](https://www.pau.edu/) - Ludhiana, India, September 2019 <br/>
@@ -125,7 +140,7 @@ To contribute to improving the quality and sustainability (both environmental an
 **NET-Qualified, 2014**
 	
  
-<h2> Publications</h2>
+<h2 id="publications">Publications</h2>
 
 
 <h3>Peer-Reviewed Articles</h3>
@@ -149,7 +164,7 @@ To contribute to improving the quality and sustainability (both environmental an
   {% endfor %}</ul>
 
 
-<h2>Talks</h2>
+<h2 id="talks">Talks</h2>
 
 
   <ul>{% for post in site.talks reversed %}
@@ -157,7 +172,7 @@ To contribute to improving the quality and sustainability (both environmental an
   {% endfor %}</ul>
   
 
-<h2>Fellowships and Awards</h2>
+<h2 id="awards">Fellowships and Awards</h2>
 
 
 * Travel Grant Award Indo UK project for the Nitrogen improvement (INEW). [Link](https://www.cerealsdb.uk.net/cerealgenomics/INEW/)
@@ -166,7 +181,7 @@ To contribute to improving the quality and sustainability (both environmental an
 * Qualified ASRB National Eligibility Test 2014, 2015 and 2016 for Assistant Professorship. [Link](https://www.asrb.org.in/)
 
 
-<h2>Professional Training</h2>
+<h2 id="training">Professional Training</h2>
 
 * Work shop on Cereal data base, CerealsDB and use of snps array, database and emble plants. Life Sciences, School of Bioscience, University of Bristol. September 18-19, 2018. [Link](https://www.cerealsdb.uk.net/cerealgenomics/CerealsDB/workshop-2018.php)
 * Work shop Precision nitrogen nutrition in wheat: integrating genetics and precision agronomy for improving nitrogen use efficiency, March 1-5, 2018  Borlaug Institute for South Asia (CIMMYT), Ludhiana, India
@@ -176,7 +191,7 @@ To contribute to improving the quality and sustainability (both environmental an
 * Write Wining Grant Proposals, University of TIGR<sup>2</sup>ESS, ICRISAT, Hyderabad, January 18, 2020.
 
 
-<h2>Posters</h2>
+<h2 id="posters">Posters</h2>
 
 * **Shamshad, M.**, Dhillon, S.K., Tyagi, V., and Singh, S.: *Studies on sunflower (_Helianthus annuus_ L.) germplasm evaluation for drought tolerance*. Indraprastha International Conference on Biotechnology, Guru Gobind Singh Indraprastha University, New Delhi, India October 22-25, 2013. P97BDE17
 
@@ -195,7 +210,7 @@ To contribute to improving the quality and sustainability (both environmental an
 * Kaur, S., Sharma, A., Ankita, Srivastava, P., **Shamshad, M.**, Sarlach, R. S., Sharma, H., and Singh, S.: *Yield component and their association for enhancing grain yield in Iranian wheat landraces under saline field conditions*. International Conference Genomics and Breeding for Crop Improvement, CCS University, Meerut, UP, India December 04-06, 2019. P154
 
 
-<h2>Skills</h2>
+<h2 id="skills">Skills</h2>
 
 ### Quantitative Skills
 - GBS data analysis and SNP calling

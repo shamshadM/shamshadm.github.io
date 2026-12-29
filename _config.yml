@@ -67,13 +67,13 @@ yandex_site_verification :
 baidu_site_verification  :
 
 # Social Sharing
-twitter:
-  username               : &twitter "DrShamshadM"
+x:
+  username : &x "DrShamshadM"
 facebook:
   username:
   app_id:
   publisher:
-og_image                 : /images/favicon/site-treaser.webp # Open Graph/Twitter default site image
+og_image : /images/favicon/site-treaser.webp # Open Graph/X default site image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -118,7 +118,7 @@ author:
   stackoverflow: # https://stackoverflow.com/users/123456/username
   steam:
   tumblr:
-  twitter: "DrShamshadM"
+  x: "DrShamshadM"
   vine:
   weibo:
   xing:
@@ -128,9 +128,9 @@ author:
 # Site Footer
 footer:
   links:
-    - label: "X (formerly Twitter)"
+    - label: "Follow on X"
       icon: "fa-brands fa-x-twitter"
-      url: "https://twitter.com/DrShamshadM"
+      url: "https://x.com/DrShamshadM"
     - label: "Google Scholar"
       icon: "ai ai-google-scholar ai-fw icon-pad-right"
       url: "https://scholar.google.com/citations?user=dI7V1a4AAAAJ&hl=en"

@@ -232,11 +232,24 @@
       box-shadow 0.2s ease,
       transform 0.2s ease;
 
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--global-link-color);
+        color: var(--global-link-color-hover);
+        background-color: color-mix(in srgb, var(--global-link-color) 10%, var(--global-bg-color));
+        box-shadow: 0 6px 16px rgba(#000, 0.12);
+        transform: translateY(-1px);
+      }
+    }
+
     &.open {
       box-shadow: 0 2px 8px 0 rgba(#000, 0.15);
     }
 
     &:focus-visible {
+      border-color: var(--global-link-color);
+      color: var(--global-link-color-hover);
+      background-color: color-mix(in srgb, var(--global-link-color) 10%, var(--global-bg-color));
       outline: 2px solid var(--global-link-color);
       outline-offset: 3px;
     }

@@ -665,23 +665,20 @@ body {
   }
 }
 
-.publication-preprints {
-  margin: 1.5em 0;
-  padding: 1em 1.25em;
-  border-inline-start: 3px solid var(--global-link-color);
-  background: var(--global-code-background-color);
-
-  h2 {
-    margin: 0 0 0.35em;
-  }
-
-  p:last-child {
-    margin-bottom: 0;
-  }
-}
-
 .publication-scholar {
   margin: 1em 0;
+}
+
+@media (max-width: 640px) {
+  body.publications-page {
+    .sidebar {
+      margin-bottom: 0.5em;
+    }
+
+    .page__content {
+      margin-top: 0.75em;
+    }
+  }
 }
 
 .taxonomy__index {

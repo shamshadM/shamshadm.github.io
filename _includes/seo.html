@@ -21,8 +21,8 @@
 {%- assign author = page.author | default: page.authors[0] | default: site.author -%}
 {%- assign author = site.data.authors[author] | default: author -%}
 
-{%- if author.twitter -%}
-  {%- assign author_twitter = author.twitter | replace: "@", "" -%}
+{%- if author.x -%}
+  {%- assign author_x = author.x | replace: "@", "" -%}
 {%- endif -%}
 
 {%- assign page_large_image = page.header.og_image | default: page.header.overlay_image | default: page.header.image | absolute_url | escape -%}
@@ -61,8 +61,8 @@
   <meta property="og:image" content="{{ page_teaser_image }}">
 {% endif %}
 
-{% if site.twitter.username %}
-  <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
+  {% if site.x.username %}
+  <meta name="twitter:site" content="@{{ site.x.username | replace: "@", "" }}">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:url" content="{{ canonical_url }}">
@@ -77,8 +77,8 @@
     {% endif %}
   {% endif %}
 
-  {% if author_twitter %}
-    <meta name="twitter:creator" content="@{{ author_twitter }}">
+    {% if author_x %}
+    <meta name="twitter:creator" content="@{{ author_x }}">
   {% endif %}
 {% endif %}
 
