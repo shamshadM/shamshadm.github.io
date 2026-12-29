@@ -389,11 +389,8 @@
 
     const updateThemeIcon = function (theme) {
       const isDark = theme === 'dark';
-      if (isDark) {
-        icon.classList.replace('fa-moon', 'fa-sun');
-      } else {
-        icon.classList.replace('fa-sun', 'fa-moon');
-      }
+      icon.classList.remove('fa-sun', 'fa-moon');
+      icon.classList.add(isDark ? 'fa-sun' : 'fa-moon');
       toggleControl.setAttribute('aria-pressed', String(isDark));
       toggleControl.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     };
@@ -408,5 +405,10 @@
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
       updateThemeIcon(newTheme);
+
+      if (event.detail > 0) {
+        toggleControl.blur();
+        window.requestAnimationFrame(() => toggleControl.blur());
+      }
     });
   });

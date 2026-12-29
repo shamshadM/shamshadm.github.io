@@ -274,7 +274,14 @@
         transform: scaleX(0) translate3d(0, 0, 0); // hide
       }
 
-      &:hover::before,
+      @media (hover: hover) {
+        &:hover::before {
+          -webkit-transform: scaleX(1);
+          -ms-transform: scaleX(1);
+          transform: scaleX(1); // reveal
+        }
+      }
+
       &:focus-visible::before {
         -webkit-transform: scaleX(1);
         -ms-transform: scaleX(1);
@@ -394,7 +401,9 @@
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 
-  &:hover { color: var(--global-masthead-link-color-hover); }
+  @media (hover: hover) {
+    &:hover { color: var(--global-masthead-link-color-hover); }
+  }
 
   &:focus-visible {
     outline: 2px solid var(--global-masthead-link-color-hover);
