@@ -4,7 +4,7 @@ subtitle: "Studying multiple factors simultaneously with maximum efficiency"
 date: 2026-05-12
 permalink: /posts/2026/05/factorial-experimental-design/
 categories: [experimental-design, statistics]
-tags: [factorial, anova, interaction, two-way, three-way, full-factorial, fractional-factorial, main-effects, 2k-design]
+tags: [factorial, ANOVA, interaction, two-way, three-way, full-factorial, fractional-factorial, main-effects, 2k-design]
 excerpt_separator: <!--more-->
 math: true
 toc: true

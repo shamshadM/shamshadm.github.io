@@ -4,7 +4,7 @@ subtitle: "A hierarchical experimental design for multi-factor studies"
 date: 2026-05-13
 permalink: /posts/2026/05/split-plot-design/
 categories: [experimental-design, statistics, agriculture]
-tags: [anova, split-plot, whole-plot, subplot, blocking, mixed-models]
+tags: [ANOVA, split-plot, whole-plot, subplot, blocking, mixed-models]
 excerpt_separator: <!--more-->
 math: true
 toc: true

@@ -5,7 +5,7 @@ permalink: /posts/2023/05/f-test-analysis/
 excerpt_separator: <!--more-->
 categories: [statistics, R]
 number_sections: true
-tags: [f-test, anova, variance, hypothesis-testing, R]
+tags: [f-test, ANOVA, variance, hypothesis-testing, R]
 toc: true
 toc_sticky: true
 math: true

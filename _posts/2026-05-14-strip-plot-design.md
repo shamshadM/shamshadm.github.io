@@ -4,7 +4,7 @@ subtitle: "A criss-cross arrangement for two hard-to-change factors"
 date: 2026-05-14
 permalink: /posts/2026/05/strip-plot-design/
 categories: [experimental-design, statistics, agriculture]
-tags: [strip-plot, criss-cross, anova, whole-plot, row-factor, column-factor, blocking, mixed-models, split-plot]
+tags: [strip-plot, criss-cross, ANOVA, whole-plot, row-factor, column-factor, blocking, mixed-models, split-plot]
 excerpt_separator: <!--more-->
 math: true
 toc: true
